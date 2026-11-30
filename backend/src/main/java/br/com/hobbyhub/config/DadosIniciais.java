@@ -6,13 +6,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.hobbyhub.model.Role;
 import br.com.hobbyhub.model.Tag;
 import br.com.hobbyhub.model.TipoDeTag;
-import br.com.hobbyhub.model.Usuario;
 import br.com.hobbyhub.repository.TagRepository;
 import br.com.hobbyhub.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+
+import java.util.UUID;
 
 @Component
 @Profile("!test")
@@ -26,7 +26,7 @@ public class DadosIniciais implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        criarUsuarioDemo();
+        desativarUsuarioDemoSeExistir();
         Tag esporte = obterOuCriarGeral("Esporte");
         Tag arte = obterOuCriarGeral("Arte");
         Tag tecnologia = obterOuCriarGeral("Tecnologia");
@@ -35,18 +35,12 @@ public class DadosIniciais implements CommandLineRunner {
         vincularEspecifica("Programação", tecnologia);
     }
 
-    private void criarUsuarioDemo() {
-        if (usuarios.findByEmail("demo@hobbyhub.local").isPresent()) {
-            return;
-        }
-        Usuario usuario = new Usuario();
-        usuario.setNome("Usuário de demonstração");
-        usuario.setNomeUsuario("hobbylover");
-        usuario.setEmail("demo@hobbyhub.local");
-        usuario.setBiografia("Explorando novos hobbies.");
-        usuario.setSenha(encoder.encode("HobbyHub123!"));
-        usuario.setRole(Role.USUARIO);
-        usuarios.save(usuario);
+    private void desativarUsuarioDemoSeExistir() {
+        usuarios.findByEmail("demo@hobbyhub.local").ifPresent(usuario -> {
+            usuario.setEmail("demo-desativado-" + usuario.getId() + "@example.invalid");
+            usuario.setSenha(encoder.encode(UUID.randomUUID().toString()));
+            usuarios.save(usuario);
+        });
     }
 
     private Tag obterOuCriarGeral(String nome) {

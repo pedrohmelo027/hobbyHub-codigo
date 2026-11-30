@@ -330,8 +330,6 @@ table.interest-options > tbody > tr > td { display: block; flex: 0 1 auto; min-w
 .active-interest a { margin-left: 10px; color: var(--pink); font-weight: 800; }
 .login { max-width: 470px; margin-top: 55px; }
 .login button, .login input[type="submit"] { width: 100%; margin-top: 20px; }
-.demo { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
-.demo p { color: var(--muted); }
 .tag-admin-form h2 { margin: 0 0 8px; }
 .tag-form-actions, .tag-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .tag-form-actions { margin-top: 22px; }
